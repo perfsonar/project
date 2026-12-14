@@ -9,16 +9,12 @@
             "deps": []
         },
         {
-            "name": "i2util",
-            "deps": []
-        },
-        {
             "name": "owamp",
-            "deps": [ "i2util" ]
+            "deps": [ ]
         },
         {
             "name": "pscheduler",
-            "deps": [ "i2util", "owamp" ]
+            "deps": [ "owamp" ]
         },
         {
             "name": "perl-shared",
@@ -86,7 +82,7 @@
         },
         {
             "name": "project", 
-            "deps": [ "minor-packages", "i2util", "owamp", "pscheduler", 
+            "deps": [ "minor-packages", "owamp", "pscheduler", 
                 "perl-shared", "host-metrics", "psconfig", "elmond", "grafana",
                 "logstash", "archive", "ls-registration-daemon", "psconfig-web",
                 "sca-auth", "pstracetree", "microdep", "toolkit", "bundles", "perfsonar-repo" ]
