@@ -28,8 +28,9 @@ OPTIONS:
                           that sshd(8) is configured to listen on
   --tunings             Install system tunings
   --repo R              Use repository R (production, staging,
-                          nightly-minor or nightly-patch).  Defaults
-                          to production.
+                          nightly-minor or nightly-patch, none).  Defaults
+                          to production.  Using 'none' installs no repo and
+                          requires the machine to be preconfigured.
   --dry-run             Don't do anything
   --no-log              Don't write a log into $HOME
   --no-upgrade          Don't upgrade system packages before installation
@@ -240,7 +241,7 @@ PS_BUNDLE=$1
 shift
 
 case "${REPO}" in
-    production|staging|nightly-minor|nightly-patch)
+    production|staging|nightly-minor|nightly-patch|none)
 	true
 	;;
     *)
@@ -318,9 +319,15 @@ install_redhat()
 	    ;;
     esac
 
-    do_dry dnf -y install "http://software.internet2.edu/rpms/el${OS_MAJOR}/${OS_ARCH}/latest/packages/perfsonar-repo-${PS_REPO_VERSION}.noarch.rpm"
+    if [ "${REPO}" != 'none' ]
+    then
+	do_dry dnf -y install "http://software.internet2.edu/rpms/el${OS_MAJOR}/${OS_ARCH}/latest/packages/perfsonar-repo-${PS_REPO_VERSION}.noarch.rpm"
+    fi
 
     case "${REPO}" in
+	none)
+	    echo 'Not installing a perfSONAR repository.'
+	    ;;
 	staging|nightly-minor|nightly-patch)
 	    narrate "Installing ${REPO} repository"
 	    do_dry dnf -y install "perfsonar-repo-${REPO}"
@@ -465,6 +472,10 @@ install_debian()
 
     narrate Importing package lists and keys    
     case "${REPO}" in
+
+	none)
+	    echo 'Not installing package lists and keys.'
+	    ;;
 
 	production)
 	    do_dry curl -o /etc/apt/sources.list.d/perfsonar-release.list \
